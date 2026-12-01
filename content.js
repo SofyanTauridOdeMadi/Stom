@@ -538,7 +538,7 @@ window.PORTFOLIO_CONTENT = {
 
   ui: {
     id: {
-      metaTitle: "STOM - Sofyan Taurid Ode Madi · Application Programmer",
+      metaTitle: "STOM - PORTOFOLIO",
       metaDescription:
         "Portofolio Sofyan Taurid Ode Madi, programmer aplikasi web dan mobile asal Makassar. Lihat proyek, pengalaman, keahlian, dan kontak.",
       skipLink: "Lewati ke konten",
@@ -713,7 +713,7 @@ window.PORTFOLIO_CONTENT = {
     },
 
     en: {
-      metaTitle: "STOM - Sofyan Taurid Ode Madi · Application Programmer",
+      metaTitle: "STOM - PORTOFOLIO",
       metaDescription:
         "Portfolio of Sofyan Taurid Ode Madi, a web and mobile application programmer based in Makassar. Explore projects, experience, skills, and contact details.",
       skipLink: "Skip to content",
@@ -887,7 +887,7 @@ window.PORTFOLIO_CONTENT = {
     },
 
     zh: {
-      metaTitle: "STOM - Sofyan Taurid Ode Madi · 应用程序开发者",
+      metaTitle: "STOM - PORTOFOLIO",
       metaDescription:
         "Sofyan Taurid Ode Madi 的个人作品集。常驻望加锡的 Web 与移动应用开发者，展示项目、经历、技能与联系方式。",
       skipLink: "跳至主要内容",
