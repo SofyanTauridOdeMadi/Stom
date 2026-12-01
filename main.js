@@ -178,10 +178,6 @@
 
     const projects = content.projects;
     const first = projects[0];
-    const firstGallery = Array.isArray(first?.gallery)
-      ? first.gallery.filter(Boolean)
-      : [];
-    const firstHasGallery = firstGallery.length > 0;
     const firstRepo = first?.links?.repo ?? "";
 
     const slides = projects
@@ -287,9 +283,13 @@
               aria-label="${escapeHtml(
                 `${t("work.github")}: ${first?.name ?? ""}`
               )}"
-              ${firstRepo ? "" : "hidden"}
             >
-              GitHub
+              <span class="carousel-control-copy">
+                <span class="carousel-control-label">GitHub</span>
+                <span class="carousel-control-state" data-carousel-repo-state hidden>
+                  ${escapeHtml(t("work.unavailable"))}
+                </span>
+              </span>
               <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
             </a>
 
@@ -303,9 +303,15 @@
               aria-label="${escapeHtml(
                 `${t("work.viewGallery")}: ${first?.name ?? ""}`
               )}"
-              ${firstHasGallery ? "" : "hidden"}
             >
-              ${escapeHtml(t("work.viewGallery"))}
+              <span class="carousel-control-copy">
+                <span class="carousel-control-label" data-carousel-open-label>
+                  ${escapeHtml(t("work.viewGallery"))}
+                </span>
+                <span class="carousel-control-state" data-carousel-open-state hidden>
+                  ${escapeHtml(t("work.unavailable"))}
+                </span>
+              </span>
               <svg class="icon" aria-hidden="true"><use href="#icon-eye"></use></svg>
             </button>
           </div>
@@ -1008,7 +1014,10 @@
     const summaryNode = $("[data-carousel-summary]", root);
     const indexNode = $("[data-carousel-index]", root);
     const openButton = $("[data-carousel-open]", root);
+    const openLabel = $("[data-carousel-open-label]", openButton);
+    const openState = $("[data-carousel-open-state]", openButton);
     const repoLink = $("[data-carousel-repo]", root);
+    const repoState = $("[data-carousel-repo-state]", repoLink);
     const prevButton = $("[data-carousel-prev]", root);
     const nextButton = $("[data-carousel-next]", root);
 
@@ -1069,7 +1078,12 @@
         : [];
       if (openButton) {
         const hasGallery = gallery.length > 0;
-        openButton.hidden = !hasGallery;
+        openButton.hidden = false;
+        openButton.disabled = !hasGallery;
+        openButton.classList.toggle("is-empty", !hasGallery);
+        if (openLabel) openLabel.textContent = t("work.viewGallery");
+        if (openState) openState.hidden = hasGallery;
+
         if (hasGallery) {
           openButton.dataset.docPreview = `project-${project.id}`;
           openButton.setAttribute(
@@ -1078,20 +1092,35 @@
           );
         } else {
           openButton.removeAttribute("data-doc-preview");
+          openButton.setAttribute(
+            "aria-label",
+            `${t("work.viewGallery")} — ${t("work.unavailable")}`
+          );
         }
       }
 
       if (repoLink) {
         const repo = project.links?.repo ?? "";
-        repoLink.hidden = !repo;
+        repoLink.hidden = false;
+        repoLink.classList.toggle("is-empty", !repo);
+        if (repoState) repoState.hidden = Boolean(repo);
+
         if (repo) {
           repoLink.href = repo;
+          repoLink.removeAttribute("aria-disabled");
+          repoLink.removeAttribute("tabindex");
           repoLink.setAttribute(
             "aria-label",
             `${t("work.github")}: ${project.name}`
           );
         } else {
           repoLink.removeAttribute("href");
+          repoLink.setAttribute("aria-disabled", "true");
+          repoLink.setAttribute("tabindex", "-1");
+          repoLink.setAttribute(
+            "aria-label",
+            `${t("work.github")} — ${t("work.unavailable")}`
+          );
         }
       }
     };
@@ -1499,11 +1528,11 @@
     const status = $("[data-entry-status]", loader);
     const percent = $("[data-entry-percent]", loader);
     const progress = $("[data-entry-progress]", loader);
+    const startButton = $("[data-entry-start]", loader);
 
     background.forEach((element) => {
       element.inert = true;
     });
-    loader.focus();
 
     const finish = () => {
       if (loader.hidden) return;
@@ -1524,39 +1553,25 @@
       window.setTimeout(finish, reducedMotion() ? 30 : 850);
     };
 
-    const armMusicOnFirstGesture = () => {
-      const audio = $("[data-background-music]");
-      if (!audio) return;
-
-      const cleanup = () => {
-        document.removeEventListener("pointerdown", onGesture);
-        document.removeEventListener("keydown", onGesture);
-      };
-
-      const onGesture = (event) => {
-        if (event.target instanceof Element && event.target.closest("[data-music-toggle]")) {
-          cleanup();
-          return;
-        }
-        cleanup();
-        if (audio.paused) playMusic();
-      };
-
-      document.addEventListener("pointerdown", onGesture, { passive: true });
-      document.addEventListener("keydown", onGesture);
+    const startExperience = () => {
+      if (state.entryDismissed) return;
+      if (startButton) startButton.disabled = true;
+      if (status) status.textContent = t("entry.opening");
+      if (percent) percent.textContent = "100%";
+      if (progress) progress.style.width = "100%";
+      playMusic();
+      dismiss();
     };
 
-    // Try to start immediately. Browsers may require the visitor's first
-    // interaction, so arm a one-time gesture fallback without blocking entry.
-    playMusic().then((started) => {
-      if (!started) armMusicOnFirstGesture();
-    });
+    startButton?.addEventListener("click", startExperience);
+    if (startButton) startButton.focus({ preventScroll: true });
+    else loader.focus();
 
     const markReady = () => {
+      if (state.entryDismissed) return;
       if (status) status.textContent = t("entry.ready");
       if (percent) percent.textContent = "100%";
       if (progress) progress.style.width = "100%";
-      window.setTimeout(dismiss, 140);
     };
 
     if (reducedMotion()) {
@@ -1569,6 +1584,7 @@
     const start = performance.now();
     const duration = 1150;
     const tick = (now) => {
+      if (state.entryDismissed) return;
       const ratio = Math.min(1, (now - start) / duration);
       if (percent) percent.textContent = `${String(Math.round(ratio * 100)).padStart(2, "0")}%`;
       if (progress) progress.style.width = `${ratio * 100}%`;

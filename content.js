@@ -538,7 +538,7 @@ window.PORTFOLIO_CONTENT = {
 
   ui: {
     id: {
-      metaTitle: "STOM — Sofyan Taurid Ode Madi · Application Programmer",
+      metaTitle: "STOM - Sofyan Taurid Ode Madi · Application Programmer",
       metaDescription:
         "Portofolio Sofyan Taurid Ode Madi, programmer aplikasi web dan mobile asal Makassar. Lihat proyek, pengalaman, keahlian, dan kontak.",
       skipLink: "Lewati ke konten",
@@ -576,7 +576,9 @@ window.PORTFOLIO_CONTENT = {
       entry: {
         eyebrow: "STOM / Portofolio 2026",
         loading: "Menyiapkan pengalaman",
-        ready: "Membuka",
+        ready: "Siap",
+        opening: "Membuka",
+        start: "Mulai",
       },
       music: {
         play: "Putar musik",
@@ -617,6 +619,7 @@ window.PORTFOLIO_CONTENT = {
         carouselPrev: "Perangkat sebelumnya",
         carouselNext: "Perangkat berikutnya",
         carouselHint: "Geser untuk memutar",
+        unavailable: "Saat ini belum tersedia.",
         walkthrough: "Minta walkthrough",
         count: "proyek",
         note: "Kode dan eksplorasi teknis tersedia di GitHub.",
@@ -710,7 +713,7 @@ window.PORTFOLIO_CONTENT = {
     },
 
     en: {
-      metaTitle: "STOM — Sofyan Taurid Ode Madi · Application Programmer",
+      metaTitle: "STOM - Sofyan Taurid Ode Madi · Application Programmer",
       metaDescription:
         "Portfolio of Sofyan Taurid Ode Madi, a web and mobile application programmer based in Makassar. Explore projects, experience, skills, and contact details.",
       skipLink: "Skip to content",
@@ -748,7 +751,9 @@ window.PORTFOLIO_CONTENT = {
       entry: {
         eyebrow: "STOM / Portfolio 2026",
         loading: "Preparing the experience",
-        ready: "Opening",
+        ready: "Ready",
+        opening: "Opening",
+        start: "Start",
       },
       music: {
         play: "Play music",
@@ -789,6 +794,7 @@ window.PORTFOLIO_CONTENT = {
         carouselPrev: "Previous device",
         carouselNext: "Next device",
         carouselHint: "Drag to rotate",
+        unavailable: "Currently unavailable.",
         walkthrough: "Request a walkthrough",
         count: "projects",
         note: "Code and technical explorations are available on GitHub.",
@@ -881,7 +887,7 @@ window.PORTFOLIO_CONTENT = {
     },
 
     zh: {
-      metaTitle: "STOM — Sofyan Taurid Ode Madi · 应用程序开发者",
+      metaTitle: "STOM - Sofyan Taurid Ode Madi · 应用程序开发者",
       metaDescription:
         "Sofyan Taurid Ode Madi 的个人作品集。常驻望加锡的 Web 与移动应用开发者，展示项目、经历、技能与联系方式。",
       skipLink: "跳至主要内容",
@@ -919,7 +925,9 @@ window.PORTFOLIO_CONTENT = {
       entry: {
         eyebrow: "STOM / 2026 作品集",
         loading: "正在准备体验",
-        ready: "正在打开",
+        ready: "就绪",
+        opening: "正在打开",
+        start: "开始",
       },
       music: {
         play: "播放音乐",
@@ -960,6 +968,7 @@ window.PORTFOLIO_CONTENT = {
         carouselPrev: "上一个设备",
         carouselNext: "下一个设备",
         carouselHint: "拖动旋转",
+        unavailable: "目前暂不可用。",
         walkthrough: "预约演示",
         count: "个项目",
         note: "代码与技术探索可在 GitHub 查看。",

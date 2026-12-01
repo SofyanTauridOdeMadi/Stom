@@ -392,8 +392,86 @@ body.has-pointer .pointer-layer {
   -webkit-text-stroke: 1px rgba(184, 255, 61, 0.62);
 }
 
+.entry-logo {
+  display: block;
+  width: clamp(13rem, 32vw, 30rem);
+  height: auto;
+  margin-top: 1rem;
+  filter: drop-shadow(0 0 2.2rem rgba(184, 255, 61, 0.13));
+}
+
+.entry-start {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.5rem;
+  padding: 0.8rem 1.9rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--ink);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: center;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease-out);
+}
+
+.entry-start:hover {
+  border-color: var(--accent-soft);
+  background: var(--accent-soft);
+  transform: translateY(-0.12rem);
+}
+
+.entry-start:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+}
+
+.entry-start:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.entry-start-icon {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(9, 10, 8, 0.28);
+  border-radius: 50%;
+}
+
+.entry-start-icon .icon {
+  width: 0.9rem;
+  height: 0.9rem;
+  fill: currentColor;
+  stroke: none;
+}
+
+.entry-start-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+}
+
+.entry-start-label {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.entry-start-hint {
+  font-size: 0.5rem;
+  letter-spacing: 0.02em;
+  opacity: 0.68;
+}
+
 .entry-name {
-  margin-top: 1.8rem;
+  margin-top: 1.2rem;
   font-size: clamp(1rem, 1.7vw, 1.35rem);
   font-weight: 500;
   letter-spacing: -0.03em;
@@ -494,7 +572,7 @@ body.has-pointer .pointer-layer {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.65rem;
   width: max-content;
 }
 
@@ -536,6 +614,18 @@ body.has-pointer .pointer-layer {
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.045em;
+}
+
+.brand-logo {
+  display: block;
+  width: 2.5rem;
+  height: auto;
+  flex: 0 0 auto;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.brand:hover .brand-logo {
+  transform: rotate(-4deg) scale(1.04);
 }
 
 .brand-sup {
@@ -2747,6 +2837,26 @@ button.carousel-item {
   height: 0.95rem;
 }
 
+.carousel-control-copy {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 0.1rem;
+  text-align: left;
+}
+
+.carousel-control-state {
+  color: var(--muted);
+  font-size: 0.45rem;
+  letter-spacing: 0.015em;
+  line-height: 1.25;
+  text-transform: none;
+}
+
+.carousel-control-state[hidden] {
+  display: none;
+}
+
 .carousel-repo {
   display: inline-flex;
   align-items: center;
@@ -2763,6 +2873,13 @@ button.carousel-item {
 .carousel-repo:hover {
   border-color: var(--accent);
   color: var(--accent);
+}
+
+.carousel-repo.is-empty,
+.carousel-repo.is-empty:hover {
+  border-color: var(--line-soft);
+  color: var(--muted);
+  cursor: not-allowed;
 }
 
 .carousel-repo[hidden] {
@@ -2796,6 +2913,15 @@ button.carousel-item {
 
 .carousel-open[hidden] {
   display: none;
+}
+
+.carousel-open:disabled,
+.carousel-open:disabled:hover {
+  border-color: var(--line-soft);
+  background: transparent;
+  color: var(--muted);
+  cursor: not-allowed;
+  opacity: 0.8;
 }
 
 .carousel-open .icon {
@@ -4788,11 +4914,18 @@ button.carousel-item {
   gap: 0.2rem;
 }
 
-.footer-stom {
-  font-size: 1.35rem;
+.footer-logo {
+  display: block;
+  width: 5.2rem;
+  height: auto;
+  margin-bottom: 0.25rem;
+}
+
+.footer-wordmark {
+  font-size: 0.9rem;
   font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.04em;
 }
 
 .footer-name {
@@ -5503,6 +5636,11 @@ body.text-anim-ready .contact-head.is-visible .contact-status {
     font-size: clamp(4rem, 22vh, 9rem);
   }
 
+  .entry-logo {
+    width: clamp(10rem, 26vh, 16rem);
+    margin-top: 0.35rem;
+  }
+
   .entry-name {
     margin-top: 0.75rem;
   }
@@ -5522,6 +5660,14 @@ body.text-anim-ready .contact-head.is-visible .contact-status {
     letter-spacing: -0.11em;
   }
 
+  .entry-logo {
+    width: min(58vw, 15rem);
+  }
+
+  .entry-start {
+    margin-top: 1.1rem;
+  }
+
   .entry-name {
     margin-top: 1.3rem;
   }
@@ -5529,6 +5675,18 @@ body.text-anim-ready .contact-head.is-visible .contact-status {
   .entry-bottom {
     bottom: 1.5rem;
     width: calc(100% - (var(--gutter) * 2));
+  }
+
+  .brand-logo {
+    width: 2.1rem;
+  }
+
+  .brand {
+    gap: 0.55rem;
+  }
+
+  .brand-name {
+    font-size: 0.9rem;
   }
 
   .music-toggle {
