@@ -363,31 +363,65 @@
 
   const renderExperiencePhotos = () => {
     const gallery = $("[data-experience-photos]");
-    if (!gallery) return;
+    const groupsRoot = $("[data-experience-photo-groups]");
+
+    if (!gallery || !groupsRoot) return;
 
     const photos = Array.isArray(content.experiencePhotos)
       ? content.experiencePhotos.filter((photo) => photo?.src)
       : [];
+    const groups = [
+      {
+        key: "rri",
+        label: t("experience.groupRri"),
+        photos: photos.filter((photo) => photo.group === "rri"),
+      },
+      {
+        key: "antara",
+        label: t("experience.groupAntara"),
+        photos: photos.filter((photo) => photo.group === "antara"),
+      },
+    ];
 
     gallery.hidden = photos.length === 0;
     if (!photos.length) {
-      gallery.innerHTML = "";
+      groupsRoot.innerHTML = "";
       return;
     }
 
-    gallery.innerHTML = photos
-      .map((photo, index) => {
-        const caption = photo.caption ? tr(photo.caption) : "";
+    groupsRoot.innerHTML = groups
+      .filter((group) => group.photos.length > 0)
+      .map((group) => {
+        const groupId = `experience-photos-${group.key}`;
+        const figures = group.photos
+          .map((photo, index) => {
+            const caption = photo.caption ? tr(photo.caption) : "";
+            const alt = caption || `${group.label} ${index + 1}`;
+            return `
+              <figure class="experience-photo">
+                <img
+                  src="${escapeHtml(photo.src)}"
+                  alt="${escapeHtml(alt)}"
+                  ${photo.width ? `width="${photo.width}"` : ""}
+                  ${photo.height ? `height="${photo.height}"` : ""}
+                  loading="lazy"
+                  decoding="async"
+                />
+                ${caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : ""}
+              </figure>`;
+          })
+          .join("");
+
         return `
-          <figure class="experience-photo">
-            <img
-              src="${escapeHtml(photo.src)}"
-              alt="${escapeHtml(caption || `${t("nav.experience")} ${index + 1}`)}"
-              loading="lazy"
-              decoding="async"
-            />
-            ${caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : ""}
-          </figure>`;
+          <section class="experience-photo-group" aria-labelledby="${groupId}">
+            <header class="experience-photo-group-head">
+              <h4 id="${groupId}">${escapeHtml(group.label)}</h4>
+              <span>${String(group.photos.length).padStart(2, "0")} ${escapeHtml(
+                t("experience.photoCount")
+              )}</span>
+            </header>
+            <div class="experience-photo-grid">${figures}</div>
+          </section>`;
       })
       .join("");
   };

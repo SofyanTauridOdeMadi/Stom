@@ -239,7 +239,140 @@ window.PORTFOLIO_CONTENT = {
     },
   ],
 
-  experiencePhotos: [],
+  experiencePhotos: [
+    {
+      group: "rri",
+      src: "assets/experience/rri-01.webp",
+      width: 554,
+      height: 416,
+      caption: {
+        id: "Penyerahan sertifikat peserta magang di RRI Makassar.",
+        en: "Certificate presentation for interns at RRI Makassar.",
+        zh: "在望加锡 RRI 举行的实习证书颁发仪式。",
+      },
+    },
+    {
+      group: "rri",
+      src: "assets/experience/rri-02.webp",
+      width: 458,
+      height: 374,
+      caption: {
+        id: "Pemeriksaan perangkat layar dan komputer siaran.",
+        en: "Inspecting broadcast display and computer equipment.",
+        zh: "检查播出显示屏和电脑设备。",
+      },
+    },
+    {
+      group: "rri",
+      src: "assets/experience/rri-03.webp",
+      width: 480,
+      height: 468,
+      caption: {
+        id: "Perawatan perangkat komputer bersama teknisi.",
+        en: "Computer hardware maintenance with the technician.",
+        zh: "与技术人员一起维护电脑硬件。",
+      },
+    },
+    {
+      group: "rri",
+      src: "assets/experience/rri-04.webp",
+      width: 508,
+      height: 498,
+      caption: {
+        id: "Pemeriksaan perangkat dan rack server.",
+        en: "Server rack and equipment inspection.",
+        zh: "检查服务器机柜与设备。",
+      },
+    },
+    {
+      group: "rri",
+      src: "assets/experience/rri-05.webp",
+      width: 378,
+      height: 504,
+      caption: {
+        id: "Pengoperasian audio mixer di studio.",
+        en: "Operating the audio mixer in the studio.",
+        zh: "在演播室操作音频调音台。",
+      },
+    },
+    {
+      group: "rri",
+      src: "assets/experience/rri-06.webp",
+      width: 304,
+      height: 542,
+      caption: {
+        id: "Pemantauan layar siaran dan perangkat produksi.",
+        en: "Monitoring broadcast screens and production equipment.",
+        zh: "监控播出屏幕与制作设备。",
+      },
+    },
+    {
+      group: "rri",
+      src: "assets/experience/rri-07.webp",
+      width: 588,
+      height: 332,
+      caption: {
+        id: "Pengecekan jalur kabel dan perangkat server.",
+        en: "Checking cabling and server equipment.",
+        zh: "检查线缆与服务器设备。",
+      },
+    },
+    {
+      group: "antara",
+      src: "assets/experience/antara-01.webp",
+      width: 580,
+      height: 434,
+      caption: {
+        id: "Dokumentasi tim magang di Kantor Berita ANTARA.",
+        en: "Internship team documentation at ANTARA News Agency.",
+        zh: "在 ANTARA 通讯社的实习团队合影。",
+      },
+    },
+    {
+      group: "antara",
+      src: "assets/experience/antara-02.webp",
+      width: 602,
+      height: 318,
+      caption: {
+        id: "Pemantauan performa perangkat.",
+        en: "Monitoring device performance.",
+        zh: "监控设备性能。",
+      },
+    },
+    {
+      group: "antara",
+      src: "assets/experience/antara-03.webp",
+      width: 364,
+      height: 484,
+      caption: {
+        id: "Pengembangan dan pengujian aplikasi.",
+        en: "Application development and testing.",
+        zh: "应用开发与测试。",
+      },
+    },
+    {
+      group: "antara",
+      src: "assets/experience/antara-04.webp",
+      width: 602,
+      height: 452,
+      caption: {
+        id: "Pemeriksaan penyimpanan dan sistem perangkat.",
+        en: "Checking storage and device systems.",
+        zh: "检查存储与设备系统。",
+      },
+    },
+    {
+      group: "antara",
+      src: "assets/experience/antara-05.webp",
+      width: 324,
+      height: 432,
+      caption: {
+        id: "Pendampingan penggunaan aplikasi.",
+        en: "Assisting with application use.",
+        zh: "协助使用应用程序。",
+      },
+    },
+  ],
 
   experiences: [
     {
@@ -651,6 +784,13 @@ window.PORTFOLIO_CONTENT = {
           "Pengalaman praktik di ANTARA dan RRI Makassar, dengan fokus pada dukungan TI dan produksi konten digital.",
         responsibilities: "Ringkasan peran",
         stack: "Teknologi",
+        galleryEyebrow: "Dokumentasi",
+        galleryTitle: "Pengalaman dalam gambar.",
+        galleryIntro:
+          "Momen dan dokumentasi teknis dari magang di RRI Makassar dan ANTARA.",
+        groupRri: "RRI Makassar",
+        groupAntara: "ANTARA",
+        photoCount: "foto",
       },
       education: {
         eyebrow: "Pendidikan",
@@ -826,6 +966,13 @@ window.PORTFOLIO_CONTENT = {
           "Internship experience at ANTARA and RRI Makassar, focused on IT support and digital content production.",
         responsibilities: "Role summary",
         stack: "Technology",
+        galleryEyebrow: "Documentation",
+        galleryTitle: "Experience in frames.",
+        galleryIntro:
+          "Moments and technical documentation from internships at RRI Makassar and ANTARA.",
+        groupRri: "RRI Makassar",
+        groupAntara: "ANTARA",
+        photoCount: "photos",
       },
       education: {
         eyebrow: "Education",
@@ -1000,6 +1147,13 @@ window.PORTFOLIO_CONTENT = {
           "在望加锡 ANTARA 与 RRI 的实践经历，聚焦 IT 支持与数字内容制作。",
         responsibilities: "职责概要",
         stack: "技术",
+        galleryEyebrow: "影像记录",
+        galleryTitle: "镜头里的经历。",
+        galleryIntro:
+          "在望加锡 RRI 与 ANTARA 实习期间的瞬间与技术记录。",
+        groupRri: "望加锡 RRI",
+        groupAntara: "ANTARA",
+        photoCount: "张照片",
       },
       education: {
         eyebrow: "教育背景",

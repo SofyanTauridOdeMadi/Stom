@@ -25,7 +25,8 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="assets/og-cover.jpg" />
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
     <link
       rel="preload"
       href="assets/fonts/archivo-latin.woff2"
@@ -606,7 +607,26 @@
 
           <div class="experience-list" data-experience></div>
 
-          <div class="experience-photos" data-experience-photos hidden></div>
+          <div
+            class="experience-photos reveal"
+            data-experience-photos
+            role="region"
+            aria-labelledby="experience-photos-title"
+            hidden
+          >
+            <header class="experience-photos-head">
+              <div>
+                <p class="eyebrow" data-i18n="experience.galleryEyebrow">Dokumentasi</p>
+                <h3 class="experience-photos-title" id="experience-photos-title">
+                  <span data-i18n="experience.galleryTitle">Pengalaman dalam gambar.</span>
+                </h3>
+              </div>
+              <p class="experience-photos-intro" data-i18n="experience.galleryIntro">
+                Momen dan dokumentasi teknis dari magang di RRI Makassar dan ANTARA.
+              </p>
+            </header>
+            <div class="experience-photo-groups" data-experience-photo-groups></div>
+          </div>
 
           <div class="education-skills">
             <div class="education-block">
