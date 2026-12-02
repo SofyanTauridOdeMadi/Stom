@@ -361,6 +361,37 @@
       .join("");
   };
 
+  const renderExperiencePhotos = () => {
+    const gallery = $("[data-experience-photos]");
+    if (!gallery) return;
+
+    const photos = Array.isArray(content.experiencePhotos)
+      ? content.experiencePhotos.filter((photo) => photo?.src)
+      : [];
+
+    gallery.hidden = photos.length === 0;
+    if (!photos.length) {
+      gallery.innerHTML = "";
+      return;
+    }
+
+    gallery.innerHTML = photos
+      .map((photo, index) => {
+        const caption = photo.caption ? tr(photo.caption) : "";
+        return `
+          <figure class="experience-photo">
+            <img
+              src="${escapeHtml(photo.src)}"
+              alt="${escapeHtml(caption || `${t("nav.experience")} ${index + 1}`)}"
+              loading="lazy"
+              decoding="async"
+            />
+            ${caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : ""}
+          </figure>`;
+      })
+      .join("");
+  };
+
   const renderExperience = () => {
     const target = $("[data-experience]");
     if (!target) return;
@@ -636,6 +667,7 @@
     renderProjects();
     renderAbout();
     renderExperience();
+    renderExperiencePhotos();
     renderEducation();
     renderSkills();
     renderCredentials();
@@ -1349,6 +1381,9 @@
     const hero = $(".hero");
     const stage = $("[data-tilt]");
     const portraitCard = stage ? $(".portrait-card", stage) : null;
+    const portraitFrame = portraitCard
+      ? $(".portrait-frame", portraitCard)
+      : null;
     if (!hero || !stage || reducedMotion() || !FINE_POINTER.matches) return;
 
     let targetX = 0;
@@ -1397,8 +1432,9 @@
     hero.addEventListener("pointerleave", reset, { passive: true });
 
     const glow = (event) => {
-      if (!portraitCard) return;
-      const rect = portraitCard.getBoundingClientRect();
+      const target = portraitFrame || portraitCard;
+      if (!target) return;
+      const rect = target.getBoundingClientRect();
       const x = Math.min(100, Math.max(0, ((event.clientX - rect.left) / rect.width) * 100));
       const y = Math.min(100, Math.max(0, ((event.clientY - rect.top) / rect.height) * 100));
       stage.style.setProperty("--photo-glow-x", `${x.toFixed(2)}%`);

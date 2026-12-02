@@ -239,6 +239,8 @@ window.PORTFOLIO_CONTENT = {
     },
   ],
 
+  experiencePhotos: [],
+
   experiences: [
     {
       company: "Kantor Berita ANTARA Biro Sulsel",

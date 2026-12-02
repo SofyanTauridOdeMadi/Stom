@@ -618,7 +618,7 @@ body.has-pointer .pointer-layer {
 
 .brand-logo {
   display: block;
-  width: 2.5rem;
+  width: 3.2rem;
   height: auto;
   flex: 0 0 auto;
   transition: transform 0.4s var(--ease-out);
@@ -1479,6 +1479,32 @@ html[lang="zh-Hans"] .brand-role {
 
 .portrait-stage.is-glowing .portrait-frame img {
   filter: grayscale(1) contrast(1.06) brightness(1.025);
+}
+
+.portrait-frame .portrait-ai {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(
+    circle clamp(5.5rem, 13vw, 9rem) at var(--photo-glow-x, 50%) var(--photo-glow-y, 50%),
+    #000 0,
+    #000 48%,
+    transparent 74%
+  );
+  mask-image: radial-gradient(
+    circle clamp(5.5rem, 13vw, 9rem) at var(--photo-glow-x, 50%) var(--photo-glow-y, 50%),
+    #000 0,
+    #000 48%,
+    transparent 74%
+  );
+  transition: opacity 0.28s ease;
+}
+
+.portrait-stage.is-glowing .portrait-frame .portrait-ai {
+  opacity: 1;
 }
 
 .portrait-card:hover .portrait-frame img {
@@ -3814,6 +3840,50 @@ button.carousel-item {
   font-size: 0.58rem;
 }
 
+.experience-photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.experience-photos[hidden] {
+  display: none;
+}
+
+.experience-photo {
+  overflow: hidden;
+  border: 1px solid var(--line-soft);
+  background: #0a0c08;
+}
+
+.experience-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.03);
+  transition: transform 0.5s var(--ease-out), filter 0.4s ease;
+}
+
+.experience-photo:hover img {
+  filter: grayscale(0.7) contrast(1.05);
+  transform: scale(1.025);
+}
+
+.experience-photo figcaption {
+  padding: 0.65rem 0.75rem;
+  color: var(--muted);
+  font-size: 0.52rem;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 760px) {
+  .experience-photos {
+    grid-template-columns: 1fr;
+  }
+}
+
 .education-skills {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
@@ -5678,7 +5748,7 @@ body.text-anim-ready .contact-head.is-visible .contact-status {
   }
 
   .brand-logo {
-    width: 2.1rem;
+    width: 2.6rem;
   }
 
   .brand {
