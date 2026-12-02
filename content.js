@@ -378,6 +378,7 @@ window.PORTFOLIO_CONTENT = {
     {
       company: "Kantor Berita ANTARA Biro Sulsel",
       location: "Makassar, Indonesia",
+      photoGroup: "antara",
       role: {
         id: "Dukungan Teknologi Informasi & Produksi Konten Digital",
         en: "IT Support & Digital Content Production",
@@ -411,6 +412,7 @@ window.PORTFOLIO_CONTENT = {
     {
       company: "LPP RRI Makassar",
       location: "Makassar, Indonesia",
+      photoGroup: "rri",
       role: {
         id: "Dukungan Teknologi Informasi & Produksi Konten Digital",
         en: "IT Support & Digital Content Production",
@@ -784,13 +786,6 @@ window.PORTFOLIO_CONTENT = {
           "Pengalaman praktik di ANTARA dan RRI Makassar, dengan fokus pada dukungan TI dan produksi konten digital.",
         responsibilities: "Ringkasan peran",
         stack: "Teknologi",
-        galleryEyebrow: "Dokumentasi",
-        galleryTitle: "Pengalaman dalam gambar.",
-        galleryIntro:
-          "Momen dan dokumentasi teknis dari magang di RRI Makassar dan ANTARA.",
-        groupRri: "RRI Makassar",
-        groupAntara: "ANTARA",
-        photoCount: "foto",
       },
       education: {
         eyebrow: "Pendidikan",
@@ -966,13 +961,6 @@ window.PORTFOLIO_CONTENT = {
           "Internship experience at ANTARA and RRI Makassar, focused on IT support and digital content production.",
         responsibilities: "Role summary",
         stack: "Technology",
-        galleryEyebrow: "Documentation",
-        galleryTitle: "Experience in frames.",
-        galleryIntro:
-          "Moments and technical documentation from internships at RRI Makassar and ANTARA.",
-        groupRri: "RRI Makassar",
-        groupAntara: "ANTARA",
-        photoCount: "photos",
       },
       education: {
         eyebrow: "Education",
@@ -1147,13 +1135,6 @@ window.PORTFOLIO_CONTENT = {
           "在望加锡 ANTARA 与 RRI 的实践经历，聚焦 IT 支持与数字内容制作。",
         responsibilities: "职责概要",
         stack: "技术",
-        galleryEyebrow: "影像记录",
-        galleryTitle: "镜头里的经历。",
-        galleryIntro:
-          "在望加锡 RRI 与 ANTARA 实习期间的瞬间与技术记录。",
-        groupRri: "望加锡 RRI",
-        groupAntara: "ANTARA",
-        photoCount: "张照片",
       },
       education: {
         eyebrow: "教育背景",

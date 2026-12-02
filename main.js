@@ -361,71 +361,6 @@
       .join("");
   };
 
-  const renderExperiencePhotos = () => {
-    const gallery = $("[data-experience-photos]");
-    const groupsRoot = $("[data-experience-photo-groups]");
-
-    if (!gallery || !groupsRoot) return;
-
-    const photos = Array.isArray(content.experiencePhotos)
-      ? content.experiencePhotos.filter((photo) => photo?.src)
-      : [];
-    const groups = [
-      {
-        key: "rri",
-        label: t("experience.groupRri"),
-        photos: photos.filter((photo) => photo.group === "rri"),
-      },
-      {
-        key: "antara",
-        label: t("experience.groupAntara"),
-        photos: photos.filter((photo) => photo.group === "antara"),
-      },
-    ];
-
-    gallery.hidden = photos.length === 0;
-    if (!photos.length) {
-      groupsRoot.innerHTML = "";
-      return;
-    }
-
-    groupsRoot.innerHTML = groups
-      .filter((group) => group.photos.length > 0)
-      .map((group) => {
-        const groupId = `experience-photos-${group.key}`;
-        const figures = group.photos
-          .map((photo, index) => {
-            const caption = photo.caption ? tr(photo.caption) : "";
-            const alt = caption || `${group.label} ${index + 1}`;
-            return `
-              <figure class="experience-photo">
-                <img
-                  src="${escapeHtml(photo.src)}"
-                  alt="${escapeHtml(alt)}"
-                  ${photo.width ? `width="${photo.width}"` : ""}
-                  ${photo.height ? `height="${photo.height}"` : ""}
-                  loading="lazy"
-                  decoding="async"
-                />
-                ${caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : ""}
-              </figure>`;
-          })
-          .join("");
-
-        return `
-          <section class="experience-photo-group" aria-labelledby="${groupId}">
-            <header class="experience-photo-group-head">
-              <h4 id="${groupId}">${escapeHtml(group.label)}</h4>
-              <span>${String(group.photos.length).padStart(2, "0")} ${escapeHtml(
-                t("experience.photoCount")
-              )}</span>
-            </header>
-            <div class="experience-photo-grid">${figures}</div>
-          </section>`;
-      })
-      .join("");
-  };
-
   const renderExperience = () => {
     const target = $("[data-experience]");
     if (!target) return;
@@ -446,6 +381,35 @@
           .map((item) => `<span class="tech-chip">${escapeHtml(item)}</span>`)
           .join("");
 
+        const photos = (content.experiencePhotos ?? []).filter(
+          (photo) => photo?.src && photo.group === experience.photoGroup
+        );
+        const media = photos.length
+          ? `<div class="experience-media">${photos
+              .map((photo, index) => {
+                const caption = photo.caption ? tr(photo.caption) : "";
+                const alt = caption || `${experience.company} ${index + 1}`;
+                return `
+                  <button
+                    class="experience-thumb"
+                    type="button"
+                    data-image-preview="${escapeHtml(photo.src)}"
+                    aria-label="${escapeHtml(alt)}"
+                    aria-haspopup="dialog"
+                  >
+                    <img
+                      src="${escapeHtml(photo.src)}"
+                      alt="${escapeHtml(alt)}"
+                      ${photo.width ? `width="${photo.width}"` : ""}
+                      ${photo.height ? `height="${photo.height}"` : ""}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </button>`;
+              })
+              .join("")}</div>`
+          : "";
+
         return `
           <article class="experience-item">
             <div class="experience-meta">
@@ -462,6 +426,7 @@
               <p class="experience-role">${escapeHtml(tr(experience.role))}</p>
               <ul class="experience-highlights">${highlights}</ul>
               <div class="experience-stack">${stack}</div>
+              ${media}
             </div>
           </article>`;
       })
@@ -701,7 +666,6 @@
     renderProjects();
     renderAbout();
     renderExperience();
-    renderExperiencePhotos();
     renderEducation();
     renderSkills();
     renderCredentials();
