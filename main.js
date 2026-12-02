@@ -479,18 +479,37 @@
       .join("");
   };
 
-  const documentPreviewButton = (docId, title) => `
-    <button
-      class="doc-view"
-      type="button"
-      data-doc-preview="${escapeHtml(docId)}"
-      aria-haspopup="dialog"
-      aria-controls="document-modal"
-      aria-label="${escapeHtml(`${t("credentials.viewCertificate")}: ${title}`)}"
-    >
-      <svg class="icon" aria-hidden="true"><use href="#icon-eye"></use></svg>
-      <span>${escapeHtml(t("credentials.view"))}</span>
-    </button>`;
+  const renderCredentialStrip = (target, previews = []) => {
+    if (!target) return;
+
+    const pages = previews.filter((page) => page?.src);
+    target.hidden = pages.length === 0;
+    if (!pages.length) {
+      target.innerHTML = "";
+      return;
+    }
+
+    target.innerHTML = pages
+      .map((page) => {
+        const label = page.label || "";
+        return `
+          <button
+            class="credential-thumb"
+            type="button"
+            data-image-preview="${escapeHtml(page.src)}"
+            aria-label="${escapeHtml(label)}"
+            aria-haspopup="dialog"
+          >
+            <img
+              src="${escapeHtml(page.src)}"
+              alt="${escapeHtml(label)}"
+              loading="lazy"
+              decoding="async"
+            />
+          </button>`;
+      })
+      .join("");
+  };
 
   const renderCredentials = () => {
     const certifications = $("[data-certifications]");
@@ -500,10 +519,6 @@
           const date = certificate.period
             ? formatPeriod(certificate.period)
             : t("credentials.datePending");
-          const previewButton =
-            certificate.preview?.length > 0
-              ? documentPreviewButton(`cert-${certificate.id}`, certificate.name)
-              : "";
 
           return `
             <article class="certification-item">
@@ -513,7 +528,6 @@
               </div>
               <div class="certification-side">
                 <span class="certification-date">${escapeHtml(date)}</span>
-                ${previewButton}
               </div>
             </article>`;
         })
@@ -533,10 +547,6 @@
       training.innerHTML = content.training
         .map((item) => {
           const title = tr(item.name);
-          const previewButton =
-            item.preview?.length > 0
-              ? documentPreviewButton(`training-${item.id}`, title)
-              : "";
 
           return `
             <article class="training-item">
@@ -546,7 +556,6 @@
                   <span>${escapeHtml(item.issuer)}</span>
                   <span>${escapeHtml(formatPeriod(item.period))}</span>
                 </p>
-                ${previewButton}
               </div>
             </article>`;
         })
@@ -555,6 +564,28 @@
 
     const trainingCount = $("[data-training-count]");
     if (trainingCount) trainingCount.textContent = pad(content.training.length);
+
+    const certPreviews = content.certifications.flatMap((certificate) =>
+      (certificate.preview ?? []).map((src, index, pages) => ({
+        src,
+        label:
+          pages.length > 1
+            ? `${certificate.name} — ${index + 1}`
+            : certificate.name,
+      }))
+    );
+    const trainingPreviews = content.training.flatMap((item) =>
+      (item.preview ?? []).map((src, index, pages) => ({
+        src,
+        label:
+          pages.length > 1
+            ? `${tr(item.name)} — ${index + 1}`
+            : tr(item.name),
+      }))
+    );
+
+    renderCredentialStrip($("[data-cert-previews]"), certPreviews);
+    renderCredentialStrip($("[data-training-previews]"), trainingPreviews);
   };
 
   const renderContact = () => {
